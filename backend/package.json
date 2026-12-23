@@ -1,3 +1,4 @@
+
 {
   "name": "backend",
   "version": "1.0.0",
@@ -6,7 +7,7 @@
   "scripts": {
     "start": "node src/server.mjs",
     "dev": "nodemon src/server.mjs",
-    "build": "prisma generate --config prisma.config.ts"
+    "build": "prisma generate --config prisma7.config.ts"
   },
   "keywords": [],
   "author": "Rishi",
@@ -24,10 +25,5 @@
     "nodemon": "^3.1.14",
     "prisma": "^7.10.1",
     "tsx": "^4.23.16"
-  },
-  "allowScripts": {
-    "@prisma/engines@7.10.1": true,
-    "esbuild@0.28.2": true,
-    "prisma@7.10.1": true
   }
 }
