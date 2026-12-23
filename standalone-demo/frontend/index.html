@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>Student Management System</h1>
+                <p>Manage student records efficiently</p>
+            </div>
+
+            <span class="header-badge">Admin Dashboard</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>System Status</h3>
+                <p class="status-active">Active</p>
+            </div>
+
+        </section>
+
+        <!-- Add / Update Student -->
+        <section class="card">
+
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Student Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter student name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course</label>
+
+                        <input
+                            type="text"
+                            id="course"
+                            placeholder="Enter course"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            min="1"
+                            max="120"
+                            placeholder="Enter age"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            id="submitBtn"
+                            class="btn btn-primary">
+                        Add Student
+                    </button>
+
+                    <button type="button"
+                            id="cancelBtn"
+                            class="btn btn-secondary"
+                            hidden>
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Student Records -->
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>Student Records</h2>
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search students..."
+                        aria-label="Search students"
+                    >
+
+                    <button
+                        type="button"
+                        id="refreshBtn"
+                        class="btn btn-secondary">
+                        Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No students found.
+            </p>
+
+        </section>
+
+        <!-- Individual Student Details -->
+        <section class="card" id="detailsCard" hidden>
+
+            <div class="details-header">
+                <h2>Student Details</h2>
+
+                <button
+                    type="button"
+                    id="closeDetailsBtn"
+                    class="btn btn-secondary">
+                    Close
+                </button>
+            </div>
+
+            <div id="studentDetails"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Management System | Full Stack Application</p>
+    </footer>
+
+</body>
+</html>
